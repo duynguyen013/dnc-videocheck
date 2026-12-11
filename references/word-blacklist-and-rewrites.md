@@ -8,6 +8,8 @@
 
 ## Nhóm 1: Điều hướng & Thông tin liên hệ ngoài (Mức độ: 🔴 CHẶN ĐĂNG)
 
+> Đối chiếu 11/12/2026: YouTube cấm nội dung tạo ra **chỉ để** kéo người xem sang trang ngoài (✅). Với TikTok và Meta, việc SĐT/Zalo/URL trong video bị giảm đề xuất là **kinh nghiệm phân phối** (⚪), chưa thấy câu chữ đích danh trong trang chính sách. Vẫn giữ mức 🔴 cho file Master, nhưng khi báo lỗi ghi rõ "theo kinh nghiệm phân phối" cho TikTok/Facebook.
+
 | Từ khóa / Mẫu cần tránh | Lý do bị bóp phân phối | Cách viết lại an toàn trong video |
 | :--- | :--- | :--- |
 | `09xx.xxx.xxx`, `08xx...`, `+84...`, `số điện thoại trên màn hình` | TikTok & Meta quét OCR/ASR số điện thoại → gắn cờ off-platform / PII / spam. | Xóa hoàn toàn khỏi video. Dùng: *"thông tin liên hệ ở đầu trang kênh"* hoặc *"phần mô tả kênh"*. |
@@ -27,13 +29,19 @@
 
 ---
 
-## Nhóm 3: Engagement Bait — Câu kéo tương tác (Mức độ: 🔴 TRÊN FACEBOOK REELS / 🟡 TRÊN TIKTOK & YT)
+## Nhóm 3: Engagement Bait — Câu kéo tương tác (Mức độ: 🔴 TRÊN FACEBOOK REELS & TIKTOK / 🟡 TRÊN YT)
+
+> Đối chiếu 11/12/2026: Meta định nghĩa Engagement Bait là yêu cầu rõ ràng vote/share/comment/tag/like/reaction không vì mục đích cụ thể chính đáng. TikTok đưa nội dung "thao túng người xem để tặng quà, tăng like hoặc follow" ra khỏi FYF. YouTube **cho phép** nhắc like/comment/subscribe, chỉ cấm đổi thưởng lấy tương tác và sub-for-sub. Chi tiết và nguồn: `platform-policy-matrix.md` mục 2.
 
 | Từ khóa / Mẫu cần tránh | Lý do bị bóp phân phối | Cách viết lại an toàn |
 | :--- | :--- | :--- |
-| `Comment "A" để nhận link / tài liệu`, `Bình luận số 1 để mình gửi` | **Meta phạt trực tiếp lỗi Engagement Bait** (comment-gating ép tương tác). | *"Bạn đang dùng cách nào để kiểm tra? Chia sẻ góc nhìn bên dưới nhé"* hoặc *"Tài liệu tham khảo mình để sẵn trong phần thông tin kênh"*. |
-| `Like và Share ngay kẻo mất`, `Tag ngay 3 người bạn`, `Tim mạnh lên nào` | Bị thuật toán Facebook & TikTok xếp vào nhóm thao túng tương tác. | *"Lưu lại để dùng khi cần"* hoặc *"Gửi cho đồng đội nếu team bạn cũng đang làm phần này"*. |
-| `Follow ngay để nhận quà / nhận bí kíp miễn phí` | Dễ bị gắn cờ Spam / Lừa đảo tặng thưởng. | *"Theo dõi kênh để xem tiếp các bài kiểm tra thực tế khác"*. |
+| `Comment "A" để nhận link / tài liệu`, `Bình luận số 1 để mình gửi` | **Meta phạt trực tiếp lỗi Engagement Bait** (yêu cầu comment để đổi lấy thứ khác). TikTok: thao túng tương tác → mất FYF. YouTube: đổi thưởng lấy tương tác = Spam. | *"Bạn đang dùng cách nào để kiểm tra? Chia sẻ góc nhìn bên dưới nhé"* hoặc *"Tài liệu tham khảo mình để sẵn trong phần thông tin kênh"*. |
+| `Like và Share ngay kẻo mất`, `Tag ngay 3 người bạn`, `Tim mạnh lên nào` | Facebook: Engagement Bait. TikTok: thao túng tăng like → mất FYF. | *"Lưu lại để dùng khi cần"* hoặc *"Gửi cho đồng đội nếu team bạn cũng đang làm phần này"*. |
+| `Like/Share mới xem được`, `Like để mở khóa phần 2` | Meta Spam: **like/share-gating** (bắt tương tác mới cho xem nội dung). | Bỏ điều kiện; nói *"Phần 2 mình đăng ngay sau video này"*. |
+| `Follow ngay để nhận quà / nhận bí kíp miễn phí` | TikTok: thao túng tăng follow → mất FYF. YouTube: tặng thưởng đổi sub = Spam. | *"Theo dõi kênh để xem tiếp các bài kiểm tra thực tế khác"*. |
+| `"BẠN SẼ KHÔNG TIN..."`, viết HOA cả câu, `!!!` | Meta Clickbait: giấu thông tin, câu giật gân, viết hoa toàn bộ, nhiều dấu chấm than. | Nói thẳng điều sẽ thấy: *"5 bước kiểm tra trước khi cài"*. |
+
+> Lưu ý YouTube: câu như *"Nhớ like và đăng ký kênh nhé"* **không vi phạm** trên YouTube. Chỉ báo 🟡 nếu cùng video còn đăng lên Facebook Reels (tránh ép like/share trong file Master).
 
 ---
 

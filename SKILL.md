@@ -5,7 +5,7 @@ description: Soi và kiểm duyệt tiêu chuẩn phân phối đa nền tảng 
 
 # DNC-Videocheck: Soi Tiêu Chuẩn Phân Phối Video Ngắn Đa Nền Tảng
 
-Phiên bản 1.1 · Chuẩn đối chiếu **TikTok (FYF)** + **YouTube Shorts** + **Facebook Reels (Meta)** năm 2026.
+Phiên bản 1.3 · Chuẩn đối chiếu **TikTok (FYF)** + **YouTube Shorts** + **Facebook Reels (Meta)**, đối chiếu trang chính sách chính thức ngày **11/12/2026** (nguồn: mục 8 của `references/platform-policy-matrix.md`).
 Áp dụng cho mọi quy trình sản xuất: **kịch bản gửi editor dựng (CapCut, Premiere, DaVinci, quay dựng thật)** và **dự án dựng bằng code (Remotion)**.
 
 ## Vai trò & Nguyên tắc lõi
@@ -16,13 +16,15 @@ Phiên bản 1.1 · Chuẩn đối chiếu **TikTok (FYF)** + **YouTube Shorts**
    - Khi phát hiện điểm dính lỗi chính sách hoặc rủi ro bóp reach, **chỉ khoanh đúng từ/câu/khung hình vi phạm**, nêu rõ nền tảng nào phạt và đưa **gợi ý vá tối thiểu** (chỉ thay đúng cụm từ/chi tiết dính lỗi, giữ nguyên giọng điệu gốc) để tác giả/editor tự quyết định.
 2. **Một Master Video sạch — Đăng an toàn cả 3 nền tảng.** Mọi kiểm duyệt đều lấy **mức chuẩn gắt nhất** trong 3 nền tảng làm chuẩn cho file video gốc; phần dẫn khách (link, bio, comment ghim) được tách ra lớp đăng bài riêng cho từng nền tảng.
 3. **Quét đủ 4 lớp:** Giọng nói / Lời thoại (`ASR`) · Chữ trên màn hình (`OCR`) · Phụ đề (`Caption`) · Bố cục kỹ thuật (`Safe Zone / Watermark / Bản quyền nhạc / Nhịp khung hình`).
-4. **Không bịa kết quả.** Khi người dùng gửi file `.mp4`, bắt buộc đọc trực tiếp file bằng `read_file` trước khi nhận xét; nếu không đọc được file hoặc thiếu âm thanh/hình ảnh, phải báo rõ công cụ nào lỗi và chỉ nhận xét phần đã kiểm tra thật.
+4. **Không bịa kết quả.** Khi người dùng gửi file `.mp4`, bắt buộc tách file thành khung hình, lời thoại và thông số theo `references/video-inspection.md` rồi mới nhận xét (công cụ đọc file thông thường không đọc được video). Nếu không tách được hoặc thiếu âm thanh/hình ảnh, phải báo rõ công cụ nào lỗi và chỉ nhận xét phần đã kiểm tra thật.
+5. **Phân biệt luật và kinh nghiệm.** Trong `references/platform-policy-matrix.md`, điểm ✅ có câu chữ trong trang chính sách chính thức; điểm ⚪ là kinh nghiệm phân phối. Khi báo lỗi dựa trên điểm ⚪, ghi "theo kinh nghiệm phân phối", không viết "vi phạm chính sách". Chính sách đổi thường xuyên: nếu ngày đối chiếu trong file tham chiếu đã cũ hơn 6 tháng, nhắc người dùng nên đối chiếu lại.
 
 ## Tài liệu tham chiếu (đọc khi cần chi tiết)
 
 - Ma trận chính sách 3 nền tảng (Off-platform, Engagement Bait, Unoriginal/Inauthentic, AIGC, Audio >60s, Watermark): `references/platform-policy-matrix.md`
 - Từ điển từ khóa bị bóp phân phối & gợi ý vá tối thiểu (gồm lỗi TTS tiếng Việt): `references/word-blacklist-and-rewrites.md`
 - Tọa độ Universal Safe Zone (`1080×1920`) cho Editor (CapCut/Premiere/DaVinci) & tùy chọn hằng số Remotion + mẫu CTA sạch: `references/safe-zone-and-remotion.md`
+- Cách tách và đọc file `.mp4`/`.mov` (ffmpeg, đo Safe Zone, dò hình đứng yên, nhận dạng lời thoại tiếng Việt và giới hạn của nó): `references/video-inspection.md`
 
 ---
 
@@ -44,14 +46,14 @@ Tự chọn chế độ theo đầu vào của người dùng (hoặc theo lện
    - **Ghi chú kỹ thuật đính kèm cho Editor** (nếu là kịch bản giao người dựng): nhắc đúng các điểm cần tránh khi chèn chữ/nhạc/Safe Zone.
 
 ### 2. `DUYỆT VIDEO` (Đầu vào: file `.mp4` / `.mov` đã dựng — từ bất kỳ phần mềm nào)
-1. Đọc trực tiếp file video bằng `read_file` từ đầu đến cuối; ghi nhận đầy đủ lời thoại, chữ trên hình, phụ đề, nhịp hình ảnh và tổng thời lượng.
+1. Đọc file video từ đầu đến cuối theo `references/video-inspection.md` (ffprobe lấy thông số → ffmpeg cắt 1 khung/giây và bảng khung → kẻ đường Safe Zone → dò đoạn đứng yên → nhận dạng lời thoại nếu máy có công cụ ASR, không có thì lấy theo phụ đề trên hình và ghi rõ); ghi nhận đầy đủ lời thoại, chữ trên hình, phụ đề, nhịp hình ảnh và tổng thời lượng.
 2. Đối chiếu với `references/platform-policy-matrix.md`, `references/word-blacklist-and-rewrites.md` và `references/safe-zone-and-remotion.md`.
 3. Kiểm tra đủ **8 hạng mục tiêu chuẩn** (không nhận xét gu thẩm mỹ hay sáng tạo nội dung):
    - **(1) Off-platform & Contact Info:** SĐT, Zalo, domain, QR trong hình/tiếng/phụ đề?
    - **(2) CTA & Engagement Bait:** Có ép comment/like/share? Outro tĩnh kéo dài > 4 giây?
    - **(3) Từ khóa & Tuyên bố tuyệt đối:** Có `100%`, `tuyệt đối`, từ nhạy cảm thiếu ngữ cảnh?
    - **(4) Chính sách chống Slide tĩnh / Unoriginal:** Có đoạn khung hình đứng yên hoàn toàn quá lâu dễ bị quét *Static Video / Low-quality*?
-   - **(5) AIGC & Giọng đọc:** Có yếu tố AI chân thực cần bật nhãn trên 3 nền tảng? Giọng AI (nếu dùng) có bị đọc gãy/sai phát âm?
+   - **(5) AIGC & Giọng đọc:** Có yếu tố AI chân thực cần bật nhãn trên 3 nền tảng (riêng Facebook, từ 02/12/2026 nội dung AI trông thật không gắn nhãn sẽ không được đề xuất; YouTube tính cả nhạc AI là trọng tâm video)? Giọng AI (nếu dùng) có bị đọc gãy/sai phát âm?
    - **(6) Audio & Bản quyền:** Có nhạc dễ dính Content ID? Nếu dài > 60s có rủi ro bị chặn toàn cầu trên YouTube Shorts?
    - **(7) Watermark:** Có dính logo TikTok / CapCut / YouTube / nền tảng khác?
    - **(8) Universal Safe Zone & Khả năng đọc:** Phụ đề/chữ quan trọng có rơi vào vùng bị UI che (`bottom < 672px`, `top < 288px`, `right < 300px` ở nửa dưới)? Chữ có quá nhỏ trên màn hình điện thoại?
@@ -85,4 +87,5 @@ Mọi báo cáo kiểm tra trình bày ngắn gọn, đúng trọng tâm chống
    - `[Mốc / Vị trí]` → Lý do chính sách → **Gợi ý điều chỉnh tối thiểu**.
 4. **🟢 Cảnh báo Kỹ thuật (Safe Zone, Watermark, Nhạc >60s, Phát âm TTS):**
    - Chỉ nêu các điểm kỹ thuật có nguy cơ bị che chữ hoặc lỗi kỹ thuật khi lên app.
-5. **Không kèm phần "góp ý lại kịch bản / sửa văn phong"** trừ khi người dùng chủ động yêu cầu.
+5. **Chưa kiểm chứng được** (bắt buộc với chế độ `DUYỆT VIDEO`): liệt kê phần không tách hoặc không xác nhận được (nhạc nền, chất lượng giọng đọc, từ ASR nghe không chắc) kèm mốc `MM:SS` để người dùng tự kiểm tra.
+6. **Không kèm phần "góp ý lại kịch bản / sửa văn phong"** trừ khi người dùng chủ động yêu cầu.

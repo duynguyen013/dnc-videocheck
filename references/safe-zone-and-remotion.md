@@ -4,6 +4,10 @@
 
 ## 1. Thông số Safe Zone cho 3 nền tảng (Canvas 1080 × 1920 — 9:16)
 
+> **Độ tin cậy (đối chiếu 11/12/2026):** Các con số dưới đây là **số tham khảo thực tế** (⚪), không có trang chính sách chung nào của 3 nền tảng công bố đúng các số này, và giao diện app thay đổi theo thiết bị/phiên bản. Khi báo lỗi Safe Zone, xếp mức 🟢 kỹ thuật (bị che chữ), không gọi là vi phạm chính sách.
+>
+> **Video không phải 1080×1920:** quy đổi theo tỉ lệ. Ví dụ file 1440×2560 thì nhân mọi số với `1440/1080 = 1,333` (top 384 px, bottom 896 px, left 160 px, right 256 px / 400 px ở nửa dưới).
+
 | Cạnh bị UI che | TikTok | YouTube Shorts | Facebook Reels | **Universal Safe Zone (Lấy mức gắt nhất)** | Tỷ lệ `%` cho Editor (CapCut / Premiere / DaVinci) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Trên (Top)** | 240 px | **288 px** | 269 px | **Chừa trống ≥ 288 px** | **~15% mép trên** |
